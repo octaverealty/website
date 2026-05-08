@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Octave Realty — Strategic Inner-City Property Advisory · Brisbane</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=neue-montreal@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0C0B0A;--bone:#F4F1EA;--canvas:#FDFCF9;
+  --taupe:#B5A99A;--sand:#C6B8A5;--espresso:#4A3E35;
+  --olive:#8A846D;--graphite:#6A6158;--rule:#E0DAD2;--warm-mid:#D4CAC0;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Neue Montreal','DM Sans',Helvetica,sans-serif;
+  --w:1200px;--g:52px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;height:100%;object-fit:cover;}
+
+/* CURSOR */
+#cd,#cr{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+#cd{width:7px;height:7px;border-radius:50%;background:var(--taupe);}
+#cr{width:32px;height:32px;border-radius:50%;border:1px solid var(--taupe);opacity:.4;transition:width .28s,height .28s,opacity .28s;}
+body.hovering #cr{width:50px;height:50px;opacity:.2;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;padding:0 var(--g);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background .4s,border-color .4s,backdrop-filter .4s;}
+.nav.on{background:rgba(253,252,249,.94);backdrop-filter:blur(16px);border-color:var(--rule);}
+.nav-logo{font-family:var(--serif);font-size:18px;font-weight:300;letter-spacing:.24em;text-transform:uppercase;color:var(--canvas);transition:color .4s;}
+.nav.on .nav-logo{color:var(--ink);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:10px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:rgba(253,252,249,.5);transition:color .25s;}
+.nav.on .nav-links a{color:var(--graphite);}
+.nav-links a:hover,.nav.on .nav-links a:hover{color:var(--taupe);}
+.nav-btn{font-size:10px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;padding:10px 22px;border:1px solid rgba(253,252,249,.28);color:rgba(253,252,249,.65);transition:all .28s;}
+.nav.on .nav-btn{border-color:var(--rule);color:var(--ink);}
+.nav-btn:hover{background:var(--taupe);border-color:var(--taupe);color:var(--ink);}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--espresso);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g) 80px;position:relative;overflow:hidden;}
+.hvw{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.hv{width:100%;height:100%;object-fit:cover;opacity:.38;}
+.ho{position:absolute;inset:0;background:linear-gradient(160deg,rgba(12,11,10,.72) 0%,rgba(74,62,53,.45) 60%,rgba(12,11,10,.82) 100%);}
+.hgl{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:64px 64px;}
+.hgw{position:absolute;top:-20%;right:-12%;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,rgba(181,169,154,.07) 0%,transparent 62%);pointer-events:none;}
+.hi{position:relative;z-index:2;max-width:var(--w);margin:0 auto;width:100%;}
+.hey{font-size:9px;font-weight:500;letter-spacing:.62em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:44px;opacity:0;animation:fadeUp .9s .3s forwards;}
+.hh{font-family:var(--serif);font-size:clamp(60px,9vw,118px);font-weight:300;line-height:.94;letter-spacing:-.012em;color:var(--canvas);opacity:0;animation:fadeUp .9s .5s forwards;}
+.hh em{font-style:italic;color:var(--taupe);display:block;}
+.hf{display:flex;justify-content:space-between;align-items:flex-end;margin-top:72px;padding-top:36px;border-top:1px solid rgba(255,255,255,.07);opacity:0;animation:fadeUp .9s .82s forwards;}
+.hd{font-family:var(--serif);font-style:italic;font-size:clamp(14px,1.7vw,19px);color:rgba(253,252,249,.3);line-height:1.75;max-width:420px;}
+.hvs{display:flex;gap:52px;}
+.hv-i span{display:block;font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:5px;}
+.hv-i p{font-size:11px;color:rgba(255,255,255,.38);letter-spacing:.05em;}
+.hsc{position:absolute;right:var(--g);bottom:30px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s 1.3s forwards;z-index:2;}
+.hsc span{font-size:7px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.18);writing-mode:vertical-rl;}
+.hsl{width:1px;height:52px;background:linear-gradient(to bottom,rgba(181,169,154,.5),transparent);animation:pulse 2.2s 1.3s infinite;}
+
+/* BRAND BAR */
+.brand-bar{background:var(--bone);padding:64px var(--g);text-align:center;border-bottom:1px solid var(--rule);}
+.brand-bar p{font-family:var(--serif);font-size:clamp(20px,2.8vw,36px);font-weight:300;color:var(--ink);line-height:1.5;letter-spacing:.02em;}
+.brand-bar p em{font-style:italic;color:var(--taupe);}
+.brand-bar .bsub{font-size:10px;font-weight:500;letter-spacing:.5em;text-transform:uppercase;color:var(--taupe);display:block;margin-top:20px;opacity:.75;}
+
+/* SHARED */
+.sec{padding:104px var(--g);}
+.iw{max-width:var(--w);margin:0 auto;}
+.stag-lbl{font-size:8.5px;font-weight:500;letter-spacing:.6em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:10px;}
+.sh{font-family:var(--serif);font-size:clamp(34px,4vw,52px);font-weight:300;line-height:1.08;color:var(--ink);margin-bottom:56px;}
+.sh em{font-style:italic;color:var(--taupe);}
+.sh.lt{color:var(--canvas);}
+.sh.lt em{color:var(--taupe);}
+.ruleh{border:none;border-top:1px solid var(--rule);}
+
+/* VALUES */
+.vals{background:var(--ink);padding:64px var(--g);}
+.vals-in{max-width:var(--w);margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:80px;align-items:center;}
+.vals-hl{font-family:var(--serif);font-size:clamp(26px,3.2vw,42px);font-weight:300;color:var(--canvas);line-height:1.3;}
+.vals-hl em{font-style:italic;color:var(--taupe);display:block;}
+.vals-list{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.val{border-left:1px solid rgba(181,169,154,.2);padding-left:18px;}
+.val-n{font-size:9px;font-weight:500;letter-spacing:.5em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:8px;}
+.val-d{font-size:12.5px;line-height:1.8;color:rgba(253,252,249,.35);}
+
+/* SERVICES */
+.svcs{background:var(--canvas);}
+.svc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px;}
+.svc-g2{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:2px;}
+.svc{padding:52px 42px;background:var(--bone);position:relative;overflow:hidden;transition:background .3s;}
+.svc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--taupe);transition:width .4s;}
+.svc:hover::after{width:100%;}
+.svc:hover{background:var(--sand);}
+.svc.dk{background:var(--ink);}
+.svc.dk:hover{background:#1c1916;}
+.sn{font-family:var(--serif);font-size:52px;font-weight:300;color:var(--sand);opacity:.35;line-height:1;display:block;margin-bottom:20px;}
+.svc.dk .sn{color:rgba(181,169,154,.15);opacity:1;}
+.st{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.2;color:var(--ink);margin-bottom:6px;}
+.svc.dk .st{color:var(--canvas);}
+.ss{font-size:8.5px;font-weight:500;letter-spacing:.48em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:20px;}
+.sb{font-size:13.5px;line-height:2;color:var(--graphite);}
+.svc.dk .sb{color:rgba(253,252,249,.4);}
+.sl{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:7px;}
+.sl li{font-size:12px;color:var(--graphite);display:flex;gap:12px;}
+.svc.dk .sl li{color:rgba(253,252,249,.35);}
+.sl li::before{content:'—';color:var(--taupe);flex-shrink:0;}
+
+/* TERRITORY */
+.terr{background:var(--canvas);padding:104px 0;}
+.terr-in{max-width:var(--w);margin:0 auto;padding:0 var(--g);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.mw{position:relative;height:540px;background:var(--bone);overflow:hidden;}
+.mgrid{position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:48px 48px;opacity:.45;}
+.msvg{position:absolute;inset:0;width:100%;height:100%;}
+.sdot{position:absolute;cursor:pointer;z-index:3;}
+.sdot::before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:var(--warm-mid);transition:background .2s,transform .2s;}
+.sdot:hover::before,.sdot.act::before{background:var(--ink);transform:scale(1.7);}
+.sdot-lbl{position:absolute;left:14px;top:-5px;font-size:8px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--graphite);white-space:nowrap;pointer-events:none;transition:color .2s;}
+.sdot:hover .sdot-lbl,.sdot.act .sdot-lbl{color:var(--ink);}
+.cbd-p{position:absolute;left:48%;top:51%;transform:translate(-50%,-50%);z-index:4;text-align:center;}
+.cbd-c{width:14px;height:14px;border-radius:50%;background:var(--ink);margin:0 auto 6px;box-shadow:0 0 0 4px rgba(12,11,10,.1);}
+.cbd-l{font-size:8px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--ink);}
+.sub-tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 36px;}
+.stg{font-size:8.5px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;padding:9px 16px;border:1px solid var(--rule);color:var(--graphite);cursor:pointer;background:transparent;transition:all .22s;}
+.stg:hover,.stg.act{background:var(--ink);border-color:var(--ink);color:var(--canvas);}
+.appraise{display:inline-block;padding:17px 40px;background:var(--ink);color:var(--canvas);font-size:10px;font-weight:500;letter-spacing:.44em;text-transform:uppercase;transition:background .3s;border:1px solid var(--ink);}
+.appraise:hover{background:var(--espresso);border-color:var(--espresso);}
+
+/* ACTIVITY */
+.activity{background:var(--bone);padding:104px var(--g);}
+.act-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px;}
+.ac{background:var(--canvas);overflow:hidden;cursor:pointer;position:relative;}
+.ac-img{height:260px;overflow:hidden;background:var(--rule);}
+.ac-img img,.ac-ph{transition:transform .55s ease;}
+.ac:hover .ac-img img,.ac:hover .ac-ph{transform:scale(1.05);}
+.ac-ph{width:100%;height:100%;background:linear-gradient(135deg,var(--bone) 0%,var(--sand) 100%);display:flex;align-items:center;justify-content:center;}
+.ac-ph span{font-size:8.5px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--taupe);}
+.ac-badge{position:absolute;top:14px;left:14px;font-size:8px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;padding:5px 11px;background:var(--canvas);color:var(--graphite);}
+.ac-badge.leased{background:var(--taupe);color:var(--canvas);}
+.ac-badge.sold{background:var(--ink);color:var(--canvas);}
+.ac-info{padding:20px 18px;}
+.ac-addr{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--ink);line-height:1.2;margin-bottom:5px;}
+.ac-sub{font-size:8.5px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--taupe);}
+
+/* ABOUT */
+.about{background:var(--ink);padding:104px var(--g);position:relative;overflow:hidden;}
+.ag1{position:absolute;top:-20%;right:-10%;width:62vw;height:62vw;border-radius:50%;background:radial-gradient(circle,rgba(181,169,154,.055) 0%,transparent 62%);pointer-events:none;}
+.ag2{position:absolute;bottom:-10%;left:8%;width:36vw;height:36vw;border-radius:50%;background:radial-gradient(circle,rgba(74,62,53,.1) 0%,transparent 62%);pointer-events:none;}
+.about-in{max-width:var(--w);margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:96px;}
+.ab{font-size:14.5px;line-height:2.1;color:rgba(253,252,249,.45);}
+.ab strong{color:rgba(253,252,249,.82);font-weight:500;}
+.ab em{color:var(--taupe);font-style:italic;}
+.ab p+p{margin-top:20px;}
+.bq{border-left:1.5px solid var(--taupe);padding-left:32px;margin-bottom:52px;}
+.bqt{font-family:var(--serif);font-size:clamp(19px,2.3vw,27px);font-weight:300;font-style:italic;line-height:1.5;color:var(--canvas);margin-bottom:16px;}
+.bqc{font-size:8.5px;letter-spacing:.46em;text-transform:uppercase;color:var(--taupe);}
+.skills{display:flex;flex-direction:column;gap:2px;}
+.skr{display:grid;grid-template-columns:148px 1fr;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.04);transition:background .2s;}
+.skr:hover{background:rgba(181,169,154,.09);}
+.skr.a{background:rgba(181,169,154,.07);}
+.skc{padding:13px 16px;font-size:12px;color:rgba(253,252,249,.36);line-height:1.6;border-right:1px solid rgba(255,255,255,.05);}
+.skc:last-child{border-right:none;}
+.skc.nm{font-family:var(--serif);font-size:15px;font-weight:400;color:rgba(253,252,249,.75);display:flex;align-items:center;}
+
+/* MANIFESTO */
+.manifesto{background:var(--espresso);padding:104px var(--g);position:relative;overflow:hidden;}
+.manifesto::before{content:'OCTAVE';position:absolute;bottom:-10px;right:-5px;font-family:var(--serif);font-size:clamp(90px,16vw,190px);font-weight:300;color:rgba(255,255,255,.04);letter-spacing:.15em;line-height:1;pointer-events:none;}
+.man-in{max-width:var(--w);margin:0 auto;position:relative;z-index:1;}
+.ml{font-family:var(--serif);font-size:clamp(26px,4.2vw,56px);font-weight:300;line-height:1.2;color:var(--canvas);display:block;margin-bottom:3px;}
+.ml em{font-style:italic;color:var(--taupe);}
+.ml.dim{color:rgba(253,252,249,.2);}
+.ml.sm{font-family:var(--serif);font-style:italic;font-size:clamp(14px,1.8vw,22px);color:rgba(253,252,249,.28);margin-top:32px;line-height:1.75;}
+.mbr{height:18px;display:block;}
+
+/* WHY */
+.why{background:var(--canvas);}
+.why-g{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:56px;}
+.wc{padding:48px 42px;background:var(--bone);transition:background .3s;}
+.wc:hover{background:var(--sand);}
+.wc:nth-child(3){background:var(--ink);}
+.wc:nth-child(3):hover{background:#1c1916;}
+.wn{font-family:var(--serif);font-size:44px;font-weight:300;color:var(--sand);opacity:.35;display:block;line-height:1;margin-bottom:16px;}
+.wc:nth-child(3) .wn{color:rgba(181,169,154,.15);opacity:1;}
+.wt{font-family:var(--serif);font-size:24px;font-weight:400;margin-bottom:14px;color:var(--ink);line-height:1.2;}
+.wc:nth-child(3) .wt{color:var(--canvas);}
+.wb{font-size:13.5px;line-height:2;color:var(--graphite);}
+.wc:nth-child(3) .wb{color:rgba(253,252,249,.4);}
+
+/* PROCESS */
+.process{background:var(--bone);}
+.proc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:56px;}
+.step{padding:44px 34px;background:var(--canvas);outline:1px solid var(--rule);transition:background .3s;}
+.step:hover{background:var(--bone);}
+.step:nth-child(2){background:var(--ink);outline:none;}
+.step:nth-child(2):hover{background:#1c1916;}
+.stepn{font-family:var(--serif);font-size:48px;font-weight:300;color:var(--sand);opacity:.35;display:block;line-height:1;margin-bottom:14px;}
+.step:nth-child(2) .stepn{color:rgba(181,169,154,.15);opacity:1;}
+.stept{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:12px;color:var(--ink);line-height:1.2;}
+.step:nth-child(2) .stept{color:var(--canvas);}
+.stepb{font-size:12.5px;line-height:1.9;color:var(--graphite);}
+.step:nth-child(2) .stepb{color:rgba(253,252,249,.38);}
+
+/* CONTACT */
+.contact{background:var(--ink);padding:104px var(--g) 120px;text-align:center;position:relative;overflow:hidden;}
+.cgl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80vw;height:80vw;border-radius:50%;background:radial-gradient(circle,rgba(181,169,154,.05) 0%,transparent 60%);pointer-events:none;}
+.con-in{position:relative;z-index:1;max-width:580px;margin:0 auto;}
+.ceye{font-size:8.5px;font-weight:500;letter-spacing:.62em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:28px;opacity:.7;}
+.ch{font-family:var(--serif);font-size:clamp(36px,5.5vw,66px);font-weight:300;line-height:1.08;color:var(--canvas);margin-bottom:22px;}
+.ch em{font-style:italic;color:var(--taupe);display:block;}
+.csub{font-family:var(--serif);font-style:italic;font-size:17px;color:rgba(253,252,249,.3);margin-bottom:52px;line-height:1.75;}
+.cbtn{display:inline-block;padding:18px 52px;border:1px solid rgba(181,169,154,.38);color:var(--canvas);font-size:10px;font-weight:500;letter-spacing:.44em;text-transform:uppercase;position:relative;overflow:hidden;transition:color .3s,border-color .3s;}
+.cbtn::after{content:'';position:absolute;inset:0;background:var(--taupe);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;z-index:-1;}
+.cbtn:hover{color:var(--ink);border-color:var(--taupe);}
+.cbtn:hover::after{transform:scaleX(1);}
+.cdets{margin-top:52px;display:flex;justify-content:center;gap:56px;flex-wrap:wrap;}
+.cd span{font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.18);display:block;margin-bottom:6px;}
+.cd p,.cd a{font-size:12px;color:rgba(255,255,255,.36);letter-spacing:.04em;transition:color .2s;}
+.cd a:hover{color:var(--taupe);}
+
+/* FOOTER */
+footer{background:var(--espresso);}
+.ft{padding:72px var(--g) 52px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:52px;}
+.fl{font-family:var(--serif);font-size:24px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;color:rgba(253,252,249,.5);display:block;margin-bottom:14px;}
+.fd{font-size:12px;line-height:1.9;color:rgba(253,252,249,.26);max-width:240px;}
+.fct{font-size:8.5px;font-weight:500;letter-spacing:.55em;text-transform:uppercase;color:var(--taupe);opacity:.65;display:block;margin-bottom:18px;}
+.fcl{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.fcl li{display:flex;flex-direction:column;gap:3px;}
+.fcl li span{font-size:7.5px;letter-spacing:.4em;text-transform:uppercase;color:rgba(253,252,249,.2);}
+.fcl li a,.fcl li p{font-size:12px;color:rgba(253,252,249,.45);line-height:1.6;transition:color .2s;}
+.fcl li a:hover{color:var(--taupe);}
+.fnl{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.fnl a{font-size:12px;color:rgba(253,252,249,.38);transition:color .2s;}
+.fnl a:hover{color:var(--taupe);}
+.fb{border-top:1px solid rgba(255,255,255,.06);padding:22px var(--g);display:flex;justify-content:space-between;align-items:center;}
+.fleg{font-size:9.5px;color:rgba(253,252,249,.17);letter-spacing:.04em;}
+.ftag{font-size:8.5px;letter-spacing:.36em;text-transform:uppercase;color:rgba(253,252,249,.1);}
+
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+.testi {
+  background: var(--ink);
+  padding: 104px var(--g);
+  position: relative;
+  overflow: hidden;
+}
+.testi::before {
+  content: '"';
+  position: absolute;
+  top: -40px; left: var(--g);
+  font-family: var(--serif);
+  font-size: clamp(200px, 28vw, 340px);
+  font-weight: 300;
+  color: rgba(255,255,255,.03);
+  line-height: 1;
+  pointer-events: none;
+}
+.testi-glow {
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 60vw; height: 60vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181,169,154,.045) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.testi-header {
+  max-width: var(--w);
+  margin: 0 auto 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.testi-stars {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.testi-star-row {
+  display: flex; gap: 4px;
+}
+.star {
+  width: 14px; height: 14px;
+  color: var(--taupe);
+  font-size: 14px;
+  line-height: 1;
+}
+.testi-rating-text {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--taupe); opacity: .75;
+}
+.testi-platforms {
+  display: flex; gap: 24px;
+}
+.testi-platform {
+  font-size: 8.5px; font-weight: 500;
+  letter-spacing: .4em; text-transform: uppercase;
+  color: rgba(253,252,249,.2);
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,.07);
+}
+
+/* Testimonial grid */
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: var(--w);
+  margin: 0 auto;
+}
+.tcard {
+  padding: 48px 42px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.05);
+  position: relative;
+  transition: background .3s;
+}
+.tcard:hover { background: rgba(181,169,154,.07); }
+.tcard:nth-child(2) {
+  background: rgba(181,169,154,.08);
+  border-color: rgba(181,169,154,.12);
+}
+.tcard:nth-child(2):hover { background: rgba(181,169,154,.14); }
+
+.tcard-stars {
+  display: flex; gap: 3px;
+  margin-bottom: 28px;
+}
+.tcard-star { font-size: 12px; color: var(--taupe); }
+
+.tcard-quote {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.8vw, 21px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.65;
+  color: rgba(253,252,249,.82);
+  margin-bottom: 32px;
+  position: relative;
+}
+.tcard-quote::before {
+  content: '"';
+  font-size: 48px;
+  color: var(--taupe);
+  opacity: .35;
+  line-height: 1;
+  display: block;
+  margin-bottom: -8px;
+  font-style: normal;
+}
+
+.tcard-footer {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tcard-author {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: .45em; text-transform: uppercase;
+  color: var(--taupe); opacity: .8;
+}
+.tcard-source {
+  font-size: 8px; letter-spacing: .35em;
+  text-transform: uppercase;
+  color: rgba(253,252,249,.18);
+}
+
+@media (max-width:960px) {
+  .testi-grid { grid-template-columns: 1fr; }
+  .testi-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .testi-platforms { display: none; }
+}
+
+
+/* ══════════════════════════════════════
+   FEE COMPARISON SECTION
+══════════════════════════════════════ */
+.fee-section {
+  background: var(--bone);
+  padding: 104px var(--g);
+  position: relative;
+  overflow: hidden;
+}
+.fee-inner {
+  max-width: var(--w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  align-items: center;
+}
+.fee-left {}
+.fee-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin: 40px 0;
+}
+.fee-num-card {
+  padding: 36px 28px;
+  background: var(--canvas);
+  outline: 1px solid var(--rule);
+}
+.fee-num-card.dark {
+  background: var(--ink);
+  outline: none;
+}
+.fee-year {
+  font-size: 8.5px; font-weight: 500;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--taupe); display: block; margin-bottom: 12px;
+}
+.fee-amount {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 300; color: var(--ink);
+  display: block; line-height: 1;
+  margin-bottom: 8px;
+}
+.fee-num-card.dark .fee-amount { color: var(--canvas); }
+.fee-note {
+  font-size: 11px; color: var(--graphite); line-height: 1.6;
+}
+.fee-num-card.dark .fee-note { color: rgba(253,252,249,.38); }
+
+.fee-statement {
+  font-family: var(--serif);
+  font-size: clamp(13px, 1.5vw, 16px);
+  font-style: italic;
+  color: var(--graphite);
+  line-height: 2;
+  border-left: 1.5px solid var(--taupe);
+  padding-left: 24px;
+}
+.fee-statement strong { color: var(--ink); font-style: normal; font-weight: 500; }
+
+.fee-right {}
+.fee-headline {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300; line-height: 1.1;
+  color: var(--ink); margin-bottom: 32px;
+}
+.fee-headline em { font-style: italic; color: var(--taupe); display: block; }
+
+.fee-pct {
+  font-family: var(--serif);
+  font-size: clamp(64px, 9vw, 110px);
+  font-weight: 300; color: var(--ink);
+  line-height: 1; display: block;
+  margin-bottom: 4px;
+}
+.fee-pct-label {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--taupe); display: block; margin-bottom: 32px;
+}
+.fee-includes {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 36px;
+}
+.fee-includes li {
+  font-size: 13.5px; color: var(--graphite);
+  display: flex; gap: 14px; align-items: flex-start;
+  line-height: 1.7;
+}
+.fee-includes li::before { content: '✓'; color: var(--taupe); flex-shrink: 0; font-weight: 600; }
+.fee-badge {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--ink); color: var(--canvas);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .44em; text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════
+   INCLUSIONS STRIP
+══════════════════════════════════════ */
+.inclusions {
+  background: var(--ink);
+  padding: 72px var(--g);
+}
+.inc-inner {
+  max-width: var(--w); margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.inc-card {
+  padding: 36px 28px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.05);
+  transition: background .3s;
+}
+.inc-card:hover { background: rgba(181,169,154,.08); }
+.inc-card:nth-child(2) { background: rgba(181,169,154,.07); }
+.inc-icon {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--taupe); display: block; margin-bottom: 18px;
+  opacity: .8;
+}
+.inc-title {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 400;
+  color: var(--canvas); margin-bottom: 10px;
+  line-height: 1.2;
+}
+.inc-desc {
+  font-size: 12.5px; line-height: 1.85;
+  color: rgba(253,252,249,.38);
+}
+
+/* ══════════════════════════════════════
+   PROPERTY MANAGEMENT — DREAM VS NIGHTMARE
+══════════════════════════════════════ */
+.pm-section {
+  background: var(--canvas);
+  padding: 104px var(--g);
+}
+.pm-inner {
+  max-width: var(--w); margin: 0 auto;
+}
+.pm-headline-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 56px;
+}
+.pm-panel {
+  padding: 56px 48px;
+}
+.pm-panel.dark { background: var(--ink); }
+.pm-panel.light { background: var(--bone); outline: 1px solid var(--rule); }
+.pm-tag {
+  font-size: 8.5px; font-weight: 500;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--taupe); display: block; margin-bottom: 20px;
+  opacity: .8;
+}
+.pm-title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 300; line-height: 1.2;
+  margin-bottom: 24px;
+}
+.pm-panel.dark .pm-title { color: var(--canvas); }
+.pm-panel.light .pm-title { color: var(--ink); }
+.pm-title em { font-style: italic; color: var(--taupe); }
+.pm-body {
+  font-size: 14px; line-height: 2.1;
+}
+.pm-panel.dark .pm-body { color: rgba(253,252,249,.45); }
+.pm-panel.light .pm-body { color: var(--graphite); }
+.pm-body strong { font-weight: 500; }
+.pm-panel.dark .pm-body strong { color: rgba(253,252,249,.82); }
+.pm-panel.light .pm-body strong { color: var(--ink); }
+
+.pm-list {
+  list-style: none;
+  margin-top: 28px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pm-list li {
+  font-size: 13px; line-height: 1.7;
+  display: flex; gap: 14px;
+}
+.pm-panel.dark .pm-list li { color: rgba(253,252,249,.4); }
+.pm-panel.light .pm-list li { color: var(--graphite); }
+.pm-list li::before { content: '—'; color: var(--taupe); flex-shrink: 0; }
+
+/* Off-market strip */
+.offmarket {
+  background: var(--espresso);
+  padding: 72px var(--g);
+}
+.om-inner {
+  max-width: var(--w); margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.om-label {
+  font-size: 8.5px; font-weight: 500;
+  letter-spacing: .55em; text-transform: uppercase;
+  color: var(--taupe); opacity: .7;
+  display: block; margin-bottom: 16px;
+}
+.om-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 300; color: var(--canvas);
+  line-height: 1.15; margin-bottom: 24px;
+}
+.om-title em { font-style: italic; color: var(--taupe); }
+.om-body {
+  font-size: 14px; line-height: 2;
+  color: rgba(253,252,249,.45);
+}
+.om-body strong { color: rgba(253,252,249,.82); font-weight: 500; }
+.om-cta {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 16px 38px;
+  border: 1px solid rgba(181,169,154,.35);
+  color: var(--canvas);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .44em; text-transform: uppercase;
+  transition: all .3s; position: relative; overflow: hidden;
+}
+.om-cta::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--taupe);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s ease; z-index: -1;
+}
+.om-cta:hover { color: var(--ink); border-color: var(--taupe); }
+.om-cta:hover::after { transform: scaleX(1); }
+
+@media (max-width:960px) {
+  .fee-inner,.pm-headline-row,.om-inner,.inc-inner { grid-template-columns: 1fr; }
+  .fee-numbers { grid-template-columns: 1fr 1fr; }
+  .inc-inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes pulse{0%,100%{opacity:.28;}50%{opacity:.65;}}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  :root{--g:28px;}
+  .nav-links{display:none;}
+  .hvs{display:none;}
+  .about-in,.terr-in,.svc-g,.svc-g2,.why-g{grid-template-columns:1fr;}
+  .vals-in{grid-template-columns:1fr;gap:40px;}
+  .vals-list{grid-template-columns:1fr 1fr;}
+  .proc-g{grid-template-columns:1fr 1fr;}
+  .act-grid{grid-template-columns:1fr 1fr;}
+  .ft{grid-template-columns:1fr 1fr;gap:40px;}
+  .fb{flex-direction:column;gap:14px;text-align:center;}
+  .ftag{display:none;}
+  .cdets{flex-direction:column;gap:20px;}
+  .mw{height:360px;}
+}
+</style>
+</head>
+<body>
+
+<div id="cd"></div>
+<div id="cr"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Octave</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li><li><a href="#fees">Fees</a></li>
+    <li><a href="#territory">Suburbs</a></li>
+    <li><a href="#activity">Properties</a></li>
+    <li><a href="#testimonials">Reviews</a></li><li><a href="#about">About</a></li><li><a href="#james">Legal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Enquire</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hvw">
+    <video class="hv" autoplay muted loop playsinline id="hvid">
+      <source src="octave-hero.mp4" type="video/mp4">
+    </video>
+    <div class="ho"></div>
+  </div>
+  <div class="hgl"></div>
+  <div class="hgw"></div>
+  <div class="hi">
+    <span class="hey">Strategic Inner-City Property Advisory · Brisbane</span>
+    <h1 class="hh">Strategic.<br><em>Considered.</em></h1>
+    <div class="hf">
+      <p class="hd">Elevated property advisory built on<br>strategy, presentation and trust.<br><span style="font-size:.75em;opacity:.6;font-style:normal;">Brisbane Real Estate Agency · Inner-City Specialist</span></p>
+      <div class="hvs">
+        <div class="hv-i"><span>Approach</span><p>Investor-first</p></div>
+        <div class="hv-i"><span>Focus</span><p>Inner-City Brisbane</p></div>
+        <div class="hv-i"><span>Philosophy</span><p>Personal. Precise. Long-term.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="hsc"><span>Scroll</span><div class="hsl"></div></div>
+</section>
+
+<!-- BRAND STATEMENT -->
+<div class="brand-bar">
+  <p>Strategic Inner-City Property Advisory<br><em>For Brisbane's Inner-City Market.</em></p>
+  <span class="bsub">Apartments · Lifestyle Homes · Investment Property · Boutique Campaigns</span>
+</div>
+
+<!-- VALUES -->
+<div class="vals">
+  <div class="vals-in rv">
+    <div class="vals-hl">Built on experience.<br>Focused on outcomes.<br><em>Defined by detail.</em></div>
+    <div class="vals-list">
+      <div class="val"><span class="val-n">Thoughtful</span><p class="val-d">Every detail considered, every decision deliberate.</p></div>
+      <div class="val"><span class="val-n">Intelligent</span><p class="val-d">Strategy, data and behavioural insight in every move.</p></div>
+      <div class="val"><span class="val-n">Strategic</span><p class="val-d">Positioning over pressure. Outcomes over activity.</p></div>
+      <div class="val"><span class="val-n">Elevated</span><p class="val-d">Campaigns that create desire, not just awareness.</p></div>
+      <div class="val"><span class="val-n">Direct</span><p class="val-d">No layers. No handballing. You hear from us directly.</p></div>
+      <div class="val"><span class="val-n">Long-Term</span><p class="val-d">We think in portfolios, not transactions.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="ruleh">
+
+<!-- SERVICES -->
+<section class="sec svcs" id="services">
+  <div class="iw">
+    <span class="stag-lbl rv">What We Do</span>
+    <h2 class="sh rv">Not just listed.<br><em>Positioned.</em></h2>
+    <p class="rv" style="font-size:13.5px;line-height:2;color:var(--graphite);max-width:700px;margin-top:-32px;margin-bottom:0;">Specialising in apartments · lifestyle homes · investment property · boutique campaigns · design-conscious presentation · strategic positioning.</p>
+  </div>
+  <div class="svc-g rv" style="max-width:var(--w);margin:2px auto 0;padding:0 var(--g);">
+    <div class="svc">
+      <span class="sn">01</span>
+      <h3 class="st">Property Sales</h3>
+      <span class="ss">Residential · Investment · Inner-City</span>
+      <p class="sb">Every campaign built from scratch. No templates. No generic photography. No "best offers only" unless every option is exhausted. We fight for every dollar.</p>
+      <ul class="sl"><li>Strategic campaign development</li><li>Professional photography & aerial video</li><li>Creative direction by Sarah</li><li>Negotiation backed by psychology</li><li>Direct communication throughout</li></ul>
+    </div>
+    <div class="svc dk">
+      <span class="sn">02</span>
+      <h3 class="st">Property Management</h3>
+      <span class="ss">Residential · Airbnb · Investment</span>
+      <p class="sb">The same fee. A completely different standard. Your investment managed like it's ours — because we're investors too.</p>
+      <ul class="sl"><li>Proactive tenant management</li><li>Yield optimisation strategy</li><li>Airbnb setup & management</li><li>Transparent reporting, no hidden fees</li><li>Direct access — no departments</li></ul>
+    </div>
+    <div class="svc">
+      <span class="sn">03</span>
+      <h3 class="st">Investment Advisory</h3>
+      <span class="ss">Portfolio · Developer · Offshore</span>
+      <p class="sb">For investors who think in portfolios, not transactions. Local, off-plan or offshore — we speak the language.</p>
+      <ul class="sl"><li>Portfolio acquisition strategy</li><li>Off-plan & developer advisory</li><li>Suburb & market analysis</li><li>Investor buyer advocacy</li><li>Long-term wealth positioning</li></ul>
+    </div>
+  </div>
+  <div class="svc-g2 rv" style="max-width:var(--w);margin:2px auto 0;padding:0 var(--g);">
+    <div class="svc">
+      <span class="sn">04</span>
+      <h3 class="st">Buyer's Agent</h3>
+      <span class="ss">Independent · Strategic · Buyer-First</span>
+      <p class="sb">The right property at the right price. Strategic, independent buyer advocacy focused on pricing logic, negotiation leverage and risk control. We work for you — not the vendor, not the developer.</p>
+      <ul class="sl"><li>Independent market appraisal</li><li>Off-market property sourcing</li><li>Negotiation strategy & execution</li><li>Due diligence & risk assessment</li><li>End-to-end purchase management</li></ul>
+    </div>
+    <div class="svc dk">
+      <span class="sn">05</span>
+      <h3 class="st">In-House Legal</h3>
+      <span class="ss">Complimentary · Full-Service · Expert</span>
+      <p class="sb">Free for our clients. Priceless in practice. Complimentary full-service conveyancing and Form 2 for sellers — plus access to expert property, business and civil litigators who resolve issues before they become problems.</p>
+      <ul class="sl"><li>Complimentary conveyancing for sellers</li><li>Form 2 & contract preparation</li><li>Property & business law expertise</li><li>Civil litigation & dispute resolution</li><li>Issues resolved before they escalate</li></ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- FEE COMPARISON -->
+<section class="fee-section" id="fees">
+  <div class="fee-inner">
+
+    <div class="fee-left rv">
+      <span class="stag-lbl">The Industry's Problem</span>
+      <h2 class="sh" style="margin-bottom:24px;">The service didn't change.<br><em>The number did.</em></h2>
+
+      <div class="fee-numbers">
+        <div class="fee-num-card">
+          <span class="fee-year">1988</span>
+          <span class="fee-amount">$4,900</span>
+          <p class="fee-note">Average 3% commission on a Brisbane property. The work: a sign, some ads, and negotiation.</p>
+        </div>
+        <div class="fee-num-card dark">
+          <span class="fee-year">Today</span>
+          <span class="fee-amount">$61,500</span>
+          <p class="fee-note">The same 3% commission on today's market. The work: still a sign, some ads, and negotiation.</p>
+        </div>
+      </div>
+
+      <p class="fee-statement">
+        The industry's fees grew with the market.<br>
+        <strong>The service didn't.</strong><br><br>
+        In 1988, a 3% commission cost Brisbane vendors $4,900.
+        Today it costs $61,500. For the same work.
+      </p>
+    </div>
+
+    <div class="fee-right rv" style="transition-delay:.2s;">
+      <span class="stag-lbl">The Octave Difference</span>
+      <h2 class="fee-headline">One number.<br><em>Everything included.</em></h2>
+
+      <span class="fee-pct">1.5%</span>
+      <span class="fee-pct-label">+ GST · Fixed · Always</span>
+
+      <ul class="fee-includes">
+        <li>Professional photography &amp; video</li>
+        <li>Full conveyancing through in-house legal</li>
+        <li>Free Form 2 mandatory seller disclosure statement</li>
+        <li>Direct access to your agent, start to finish</li>
+        <li>No add-ons. No asterisks. No surprises.</li>
+      </ul>
+
+      <p style="font-size:13.5px; line-height:2; color:var(--graphite); margin-bottom:28px;">
+        Just more of the sale price staying where it belongs — with you.
+      </p>
+
+      <a href="#contact" class="fee-badge">Get a Free Appraisal &nbsp;→</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- INCLUSIONS STRIP -->
+<div class="inclusions">
+  <div class="inc-inner rv">
+    <div class="inc-card">
+      <span class="inc-icon">Fixed Fee</span>
+      <p class="inc-title">1.5% + GST Commission</p>
+      <p class="inc-desc">One fixed fee. Always. No negotiating down after the fact, no add-ons when the bill arrives.</p>
+    </div>
+    <div class="inc-card">
+      <span class="inc-icon">Included</span>
+      <p class="inc-title">Photography &amp; Video</p>
+      <p class="inc-desc">Every listing photographed and filmed to a professional standard. First impressions in this market are made on a screen.</p>
+    </div>
+    <div class="inc-card">
+      <span class="inc-icon">Included</span>
+      <p class="inc-title">Full Conveyancing — Free</p>
+      <p class="inc-desc">In-house legal. Same team, start to finish. The people handling your contract know your property.</p>
+    </div>
+    <div class="inc-card">
+      <span class="inc-icon">Included</span>
+      <p class="inc-title">Free Form 2</p>
+      <p class="inc-desc">Mandatory seller disclosure prepared and included. No extra legal fees eating into your sale price.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="ruleh">
+
+<!-- SUBURB MAP -->
+<section class="terr rv" id="territory">
+  <div class="terr-in">
+    <div class="mw rv">
+      <div class="mgrid"></div>
+      <svg class="msvg" viewBox="0 0 500 540" fill="none">
+        <path d="M70 510 C110 470 145 425 175 385 C198 358 193 330 208 308 C228 282 252 285 262 276 C280 263 276 244 256 224 C240 208 225 202 236 186 C250 165 284 164 304 176 C324 189 334 218 354 228 C378 240 404 228 424 213 C444 198 455 178 465 158" stroke="#C8C1B8" stroke-width="20" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <path d="M70 510 C110 470 145 425 175 385 C198 358 193 330 208 308 C228 282 252 285 262 276 C280 263 276 244 256 224 C240 208 225 202 236 186 C250 165 284 164 304 176 C324 189 334 218 354 228 C378 240 404 228 424 213 C444 198 455 178 465 158" stroke="#E0DAD2" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.35"/>
+      </svg>
+      <div class="cbd-p"><div class="cbd-c"></div><div class="cbd-l">Brisbane CBD</div></div>
+      <div class="sdot" style="left:36%;top:20%;" data-s="Spring Hill"><span class="sdot-lbl">Spring Hill</span></div>
+      <div class="sdot" style="left:54%;top:14%;" data-s="Fortitude Valley"><span class="sdot-lbl">Fortitude Valley</span></div>
+      <div class="sdot" style="left:63%;top:8%;" data-s="Bowen Hills"><span class="sdot-lbl">Bowen Hills</span></div>
+      <div class="sdot" style="left:70%;top:18%;" data-s="Newstead"><span class="sdot-lbl">Newstead</span></div>
+      <div class="sdot" style="left:75%;top:27%;" data-s="Teneriffe"><span class="sdot-lbl">Teneriffe</span></div>
+      <div class="sdot" style="left:72%;top:38%;" data-s="New Farm"><span class="sdot-lbl">New Farm</span></div>
+      <div class="sdot" style="left:62%;top:50%;" data-s="East Brisbane"><span class="sdot-lbl">East Brisbane</span></div>
+      <div class="sdot" style="left:55%;top:61%;" data-s="Kangaroo Point"><span class="sdot-lbl">Kangaroo Point</span></div>
+      <div class="sdot" style="left:33%;top:60%;" data-s="South Brisbane"><span class="sdot-lbl">South Brisbane</span></div>
+      <div class="sdot" style="left:20%;top:68%;" data-s="West End"><span class="sdot-lbl">West End</span></div>
+      <div class="sdot" style="left:46%;top:73%;" data-s="Woolloongabba"><span class="sdot-lbl">Woolloongabba</span></div>
+    </div>
+    <div class="rv" style="transition-delay:.2s;">
+      <span class="stag-lbl">Our Territory</span>
+      <h2 class="sh">Exclusively<br><em>Inner-City.</em></h2>
+      <p style="font-size:14.5px;line-height:2.1;color:var(--graphite);max-width:460px;">Octave operates exclusively inside Brisbane's inner-city — and that focus is deliberate. We know these streets, these buildings and these buyers at a depth no generalist agency can match.</p>
+      <div class="sub-tags" id="stags">
+        <button class="stg" data-s="Brisbane CBD">Brisbane CBD</button>
+        <button class="stg" data-s="Spring Hill">Spring Hill</button>
+        <button class="stg" data-s="Fortitude Valley">Fortitude Valley</button>
+        <button class="stg" data-s="Bowen Hills">Bowen Hills</button>
+        <button class="stg" data-s="New Farm">New Farm</button>
+        <button class="stg" data-s="Teneriffe">Teneriffe</button>
+        <button class="stg" data-s="Newstead">Newstead</button>
+        <button class="stg" data-s="South Brisbane">South Brisbane</button>
+        <button class="stg" data-s="West End">West End</button>
+        <button class="stg" data-s="Kangaroo Point">Kangaroo Point</button>
+        <button class="stg" data-s="Woolloongabba">Woolloongabba</button>
+        <button class="stg" data-s="East Brisbane">East Brisbane</button>
+      </div>
+      <a href="#contact" class="appraise">Book a Free Appraisal &nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+<hr class="ruleh">
+
+<!-- RECENT ACTIVITY -->
+<section class="activity" id="activity">
+  <div class="iw">
+    <span class="stag-lbl rv">Recent Activity</span>
+    <h2 class="sh rv" style="text-align:center;">Properties we've<br><em>recently worked with.</em></h2>
+  </div>
+  <!--
+    ╔════════════════════════════════════════════════════════════╗
+    ║  HOW TO ADD PROPERTY PHOTOS                               ║
+    ║                                                            ║
+    ║  Option A — Direct file (simplest):                       ║
+    ║  Replace <div class="ac-ph">...</div> with:               ║
+    ║  <img src="your-photo.jpg" alt="Property address">        ║
+    ║  Put the photo file in the same folder as this HTML.      ║
+    ║                                                            ║
+    ║  Option B — URL from REA/Domain/Google Drive:             ║
+    ║  <img src="https://yourlink.com/photo.jpg" alt="...">     ║
+    ║                                                            ║
+    ║  Photo size: 800×600px minimum. Landscape format.         ║
+    ╚════════════════════════════════════════════════════════════╝
+  -->
+  <div class="act-grid rv" style="max-width:var(--w);margin:52px auto 0;padding:0 var(--g);">
+
+    <div class="ac">
+      <div class="ac-img">
+        <!-- REPLACE BELOW with: <img src="your-photo.jpg" alt="222 Margaret Street"> -->
+        <div class="ac-ph"><span>Add Photo</span></div>
+      </div>
+      <span class="ac-badge leased">Leased</span>
+      <div class="ac-info"><p class="ac-addr">222 Margaret Street</p><span class="ac-sub">Brisbane City · QLD 4000</span></div>
+    </div>
+
+    <div class="ac">
+      <div class="ac-img">
+        <!-- REPLACE BELOW with: <img src="your-photo.jpg" alt="19 Agnes Street"> -->
+        <div class="ac-ph"><span>Add Photo</span></div>
+      </div>
+      <span class="ac-badge leased">Leased</span>
+      <div class="ac-info"><p class="ac-addr">19 Agnes Street</p><span class="ac-sub">Fortitude Valley · QLD 4006</span></div>
+    </div>
+
+    <div class="ac">
+      <div class="ac-img">
+        <!-- REPLACE BELOW with: <img src="your-photo.jpg" alt="977 Ann Street"> -->
+        <div class="ac-ph"><span>Add Photo</span></div>
+      </div>
+      <span class="ac-badge leased">Leased</span>
+      <div class="ac-info"><p class="ac-addr">977 Ann Street</p><span class="ac-sub">Fortitude Valley · QLD 4006</span></div>
+    </div>
+
+    <div class="ac">
+      <div class="ac-img">
+        <!-- REPLACE BELOW with: <img src="your-photo.jpg" alt="191 Constance Street"> -->
+        <div class="ac-ph"><span>Add Photo</span></div>
+      </div>
+      <span class="ac-badge leased">Leased</span>
+      <div class="ac-info"><p class="ac-addr">191 Constance Street</p><span class="ac-sub">Bowen Hills · QLD 4006</span></div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:44px;"><a href="#contact" style="font-size:10px;font-weight:500;letter-spacing:.44em;text-transform:uppercase;color:var(--graphite);border-bottom:1px solid var(--rule);padding-bottom:4px;">View All Properties &nbsp;→</a></div>
+</section>
+
+<hr class="ruleh">
+
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testimonials">
+  <div class="testi-glow"></div>
+
+  <div class="testi-header rv">
+    <div>
+      <span class="stag-lbl" style="opacity:.7;">Client Reviews</span>
+      <h2 class="sh lt" style="margin-bottom:16px;">What clients<br><em>say about Octave.</em></h2>
+      <div class="testi-stars">
+        <div class="testi-star-row">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+        <span class="testi-rating-text">5.0 · Google · Open Agent · Local Agent Finder</span>
+      </div>
+    </div>
+    <div class="testi-platforms">
+      <span class="testi-platform">Google</span>
+      <span class="testi-platform">Open Agent</span>
+      <span class="testi-platform">Local Agent Finder</span>
+    </div>
+  </div>
+
+  <div class="testi-grid rv">
+
+    <div class="tcard">
+      <div class="tcard-stars">
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+      </div>
+      <p class="tcard-quote">I switched my properties after being absolutely screwed around by my previous PMs. Within weeks Sarah fixed issues my old PM had ignored for months. Thank you.</p>
+      <div class="tcard-footer">
+        <span class="tcard-author">Homeowner · Brisbane CBD</span>
+        <span class="tcard-source">Google</span>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="tcard-stars">
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+      </div>
+      <p class="tcard-quote">I've dealt with many real estate agents before but Sarah was warm, honest, knowledgeable, genuine and knew exactly what she was talking about.</p>
+      <div class="tcard-footer">
+        <span class="tcard-author">Homeowner · Kangaroo Point</span>
+        <span class="tcard-source">Open Agent</span>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="tcard-stars">
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+        <span class="tcard-star">★</span>
+      </div>
+      <p class="tcard-quote">Friendly and professional. I had the pleasure of speaking with Sarah about renting out my property and she gave me the full run down on everything I needed to know. Thank you so much.</p>
+      <div class="tcard-footer">
+        <span class="tcard-author">Homeowner · South Brisbane</span>
+        <span class="tcard-source">Local Agent Finder</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="ruleh">
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="ag1"></div><div class="ag2"></div>
+  <div class="about-in">
+    <div class="rv">
+      <span class="stag-lbl" style="opacity:.7;">The Origin</span>
+      <h2 class="sh lt" style="margin-bottom:36px;">She was<br><em>always building.</em></h2>
+      <div class="ab">
+        <p>Sarah came to real estate as an investor first — someone who had been on the other side of the process and found the standard wanting.</p>
+        <p>She spent years building her own portfolio, managing rental and short-stay accommodation, and developing a strong understanding of how presentation, positioning and communication shape outcomes.</p>
+        <p>After losing a deal over $1,300 because an agent wouldn't negotiate, she stopped looking for a better agent — <em>and built one.</em></p>
+        <p style="margin-top:28px;font-size:13px;letter-spacing:.06em;color:rgba(253,252,249,.28);">Not louder luxury. Just a better standard.</p>
+      </div>
+    </div>
+    <div class="rv" style="transition-delay:.2s;">
+      <!--
+        ╔══════════════════════════════════════════════════════════╗
+        ║  SARAH PHOTO — How to add:                              ║
+        ║  Replace the placeholder div below with:                ║
+        ║  <img src="sarah.jpg" alt="Sarah Brown">                ║
+        ║  Best: portrait, natural light, linen/cream outfit.     ║
+        ╚══════════════════════════════════════════════════════════╝
+      -->
+      <div style="margin-bottom:32px; height:280px; overflow:hidden; background:var(--espresso); display:flex; align-items:center; justify-content:center; position:relative;">
+        <!-- REPLACE THIS with: <img src="sarah.jpg" alt="Sarah Brown" style="width:100%;height:100%;object-fit:cover;object-position:center top;"> -->
+        <div style="text-align:center;">
+          <span style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:rgba(181,169,154,.5);">Add Sarah Photo</span>
+          <br><span style="font-size:11px;color:rgba(253,252,249,.2);margin-top:8px;display:block;">800×600px · portrait crop</span>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(transparent,rgba(12,11,10,.7));">
+          <span style="font-family:var(--serif);font-size:18px;font-weight:300;color:var(--canvas);">Sarah Brown</span>
+          <span style="font-size:8.5px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--taupe);display:block;margin-top:4px;">Founder · Octave Realty</span>
+        </div>
+      </div>
+      <div class="bq"><p class="bqt">"I became interested in property long before I became interested in the industry. I wasn't looking for a career in real estate — I was looking for a better way to do it."</p><span class="bqc">Sarah Brown · Founder, Octave Realty</span></div>
+      <div class="skills">
+        <div class="skr"><div class="skc nm">Strategic Negotiation</div><div class="skc">Trained in behavioural frameworks · reading people under pressure · guiding decisions with calm precision</div></div>
+        <div class="skr"><div class="skc nm">Visual Direction</div><div class="skc">Photography · campaign art direction · the way a space is presented changes what it sells for</div></div>
+        <div class="skr a"><div class="skc nm">Airbnb &amp; Short-Stay</div><div class="skc">Designed, styled and self-managed her own short-stay properties · understands yield, occupancy and guest experience from the inside</div></div>
+        <div class="skr"><div class="skc nm">Investor First</div><div class="skc">Manages her own inner-city Brisbane portfolio · advises from experience, not theory</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROPERTY MANAGEMENT — DREAM VS NIGHTMARE -->
+
+<!-- JAMES SECTION -->
+<section style="background:var(--bone);padding:96px var(--g);border-top:1px solid var(--rule);" id="james">
+  <div style="max-width:var(--w);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start;">
+
+    <!-- Photo -->
+    <div class="rv">
+      <!--
+        JAMES PHOTO — replace the placeholder below with:
+        <img src="james.jpg" alt="James" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+        Best: professional portrait, suit or jacket, neutral background. 800x1000px.
+      -->
+      <div style="height:460px;overflow:hidden;background:var(--ink);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:20px;">
+        <!-- REPLACE: <img src="james.jpg" alt="James" style="width:100%;height:100%;object-fit:cover;object-position:center top;"> -->
+        <div style="text-align:center;">
+          <span style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:rgba(181,169,154,.4);">Add James Photo</span>
+          <br><span style="font-size:11px;color:rgba(253,252,249,.18);margin-top:8px;display:block;">800×1000px recommended</span>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:24px 28px;background:linear-gradient(transparent,rgba(12,11,10,.8));">
+          <span style="font-family:var(--serif);font-size:22px;font-weight:300;color:var(--canvas);display:block;margin-bottom:4px;">James</span>
+          <span style="font-size:8.5px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--taupe);">Solicitor &amp; Civil Litigator · JML Rose</span>
+        </div>
+      </div>
+      <!-- Firm badge -->
+      <div style="display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;gap:0;background:var(--canvas);outline:1px solid var(--rule);">
+        <div style="padding:16px 20px;">
+          <span style="font-size:8px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:5px;">Practice</span>
+          <span style="font-size:13px;color:var(--ink);font-family:var(--serif);">JML Rose</span>
+        </div>
+        <div style="background:var(--rule);"></div>
+        <div style="padding:16px 20px;">
+          <span style="font-size:8px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:5px;">Experience</span>
+          <span style="font-size:13px;color:var(--ink);font-family:var(--serif);">15+ Years</span>
+        </div>
+        <div style="background:var(--rule);"></div>
+        <div style="padding:16px 20px;">
+          <span style="font-size:8px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:5px;">Specialty</span>
+          <span style="font-size:13px;color:var(--ink);font-family:var(--serif);">Property · Civil Litigation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="rv" style="transition-delay:.2s;">
+      <span class="stag-lbl">In-House Legal</span>
+      <h2 class="sh" style="margin-bottom:28px;">Meet James.<br><em>Your legal edge.</em></h2>
+
+      <p style="font-size:14.5px;line-height:2.1;color:var(--graphite);margin-bottom:20px;">
+        James is a practising civil litigator with 16+ years experience across property transactions, dispute resolution and commercial matters.
+      </p>
+      <p style="font-size:14.5px;line-height:2.1;color:var(--graphite);margin-bottom:20px;">
+        Through Octave's partnership, conveyancing and Form 2 disclosure are handled directly in-house — not outsourced or referred elsewhere — allowing legal, strategic and transactional considerations to be aligned from the beginning.
+      </p>
+      <p style="font-size:14.5px;line-height:2.1;color:var(--graphite);margin-bottom:36px;">
+        For investors, that extends beyond conveyancing into the kind of practical legal insight most agencies simply cannot offer internally.
+      </p>
+
+      <!-- Two col breakdown -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+        <div style="padding:28px 24px;background:var(--ink);">
+          <span style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:var(--taupe);opacity:.75;display:block;margin-bottom:16px;">For Sellers</span>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li style="font-size:12.5px;color:rgba(253,252,249,.45);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--taupe);flex-shrink:0;">✓</span>Free full conveyancing</li>
+            <li style="font-size:12.5px;color:rgba(253,252,249,.45);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--taupe);flex-shrink:0;">✓</span>Free Form 2 disclosure statement</li>
+            <li style="font-size:12.5px;color:rgba(253,252,249,.45);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--taupe);flex-shrink:0;">✓</span>Contract preparation &amp; review</li>
+            <li style="font-size:12.5px;color:rgba(253,252,249,.45);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--taupe);flex-shrink:0;">✓</span>Same team from day one</li>
+          </ul>
+        </div>
+        <div style="padding:28px 24px;background:var(--canvas);outline:1px solid var(--rule);">
+          <span style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:var(--taupe);opacity:.75;display:block;margin-bottom:16px;">For Investors</span>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li style="font-size:12.5px;color:var(--graphite);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--taupe);flex-shrink:0;">✓</span>Lease disputes &amp; enforcement</li>
+            <li style="font-size:12.5px;color:var(--graphite);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--taupe);flex-shrink:0;">✓</span>Rigorous due diligence</li>
+            <li style="font-size:12.5px;color:var(--graphite);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--taupe);flex-shrink:0;">✓</span>Business &amp; commercial advisory</li>
+            <li style="font-size:12.5px;color:var(--graphite);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--taupe);flex-shrink:0;">✓</span>Civil litigation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="ruleh">
+
+<section class="pm-section" id="management">
+  <div class="pm-inner">
+    <div class="iw">
+      <span class="stag-lbl rv">Property Management</span>
+      <h2 class="sh rv">Your investment deserves<br><em>better than this.</em></h2>
+      <p class="rv" style="max-width:640px; font-size:14.5px; line-height:2.1; color:var(--graphite); margin-bottom:0;">
+        Property management isn't administration. It's asset protection. Most property managers are impossible to reach and expensive to keep. Octave is neither.
+      </p>
+    </div>
+
+    <div class="pm-headline-row rv">
+
+      <div class="pm-panel dark">
+        <span class="pm-tag">The Octave Way</span>
+        <h3 class="pm-title">Boutique. Founder-led.<br><em>One person across your asset.</em></h3>
+        <p class="pm-body">
+          Not a junior juggling 150 doors. Boutique, founder-led management for Brisbane's inner-city investors — maximum cash flow, minimum friction, no surprises.
+        </p>
+        <ul class="pm-list">
+          <li>Direct access to Sarah 24/7 — not a call centre or office hours</li>
+          <li>Proactive communication before you need to ask</li>
+          <li>Cashflow and rental yield optimisation built into every decision</li>
+          <li>Issues resolved before they become problems</li>
+          <li>This is what property management should have always looked like</li>
+        </ul>
+        <div style="margin-top:36px; padding:28px 32px; background:rgba(181,169,154,.08); border:1px solid rgba(181,169,154,.15);">
+          <span style="font-size:8.5px;font-weight:500;letter-spacing:.5em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:18px;opacity:.8;">Our Fee Structure</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:var(--taupe);flex-shrink:0;font-weight:600;">✓</span>
+              <span style="font-size:12.5px;color:rgba(253,252,249,.55);line-height:1.7;">Affordable management fee</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:var(--taupe);flex-shrink:0;font-weight:600;">✓</span>
+              <span style="font-size:12.5px;color:rgba(253,252,249,.55);line-height:1.7;">No admin fees</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:var(--taupe);flex-shrink:0;font-weight:600;">✓</span>
+              <span style="font-size:12.5px;color:rgba(253,252,249,.55);line-height:1.7;">No statement fees</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:var(--taupe);flex-shrink:0;font-weight:600;">✓</span>
+              <span style="font-size:12.5px;color:rgba(253,252,249,.55);line-height:1.7;">1 week's reletting fee only</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:var(--taupe);flex-shrink:0;font-weight:600;">✓</span>
+              <span style="font-size:12.5px;color:rgba(253,252,249,.55);line-height:1.7;">No EOFY statement fees</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:var(--taupe);flex-shrink:0;font-weight:600;">✓</span>
+              <span style="font-size:12.5px;color:rgba(253,252,249,.55);line-height:1.7;">No overcharging. Ever.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-panel light">
+        <span class="pm-tag">The Industry Standard</span>
+        <h3 class="pm-title" style="color:var(--ink);">Too many managers.<br><em>Not enough management.</em></h3>
+        <p class="pm-body">
+          The average Brisbane property manager handles 150+ properties. Your investment is item 73 in a queue. Your calls go unanswered. Your maintenance requests sit unresolved. And you're still paying a premium for the privilege.
+        </p>
+        <ul class="pm-list">
+          <li>Impossible to reach when it matters</li>
+          <li>Reactive — always behind the issue</li>
+          <li>High staff turnover, no continuity</li>
+          <li>Hidden fees on every maintenance request</li>
+          <li>Generic approach, no investment thinking</li>
+          <li>Volume over quality, always</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OFF-MARKET -->
+<div class="offmarket">
+  <div class="om-inner rv">
+    <div>
+      <span class="om-label">Off-Market Sales</span>
+      <h3 class="om-title">Your property.<br><em>The right buyers. Quietly.</em></h3>
+      <p class="om-body">
+        Our private investor network puts your property directly in front of serious buyers who are ready to act. <strong>Whether you go open market or off-market</strong> — we make your sale confidential, fast and profitable.
+      </p>
+      <a href="#contact" class="om-cta">Discuss Your Property &nbsp;→</a>
+    </div>
+    <div>
+      <span class="om-label">Hyper-Local Expertise</span>
+      <h3 class="om-title">Exclusively<br><em>Inner-City.</em></h3>
+      <p class="om-body">
+        Focused solely on Brisbane's inner-city, Octave offers rare, insider-level understanding of the suburbs, the buildings, the buyers and the trends that move this specific market. <strong>Not a generalist. A specialist.</strong> The difference shows in your result.
+      </p>
+    </div>
+  </div>
+</div>
+
+<hr class="ruleh">
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="man-in rv">
+    <span class="ml">We don't list properties.</span>
+    <span class="ml"><em>We position assets.</em></span>
+    <span class="mbr"></span>
+    <span class="ml dim">We don't manage tenants.</span>
+    <span class="ml dim">We protect investments.</span>
+    <span class="mbr"></span>
+    <span class="ml dim">We don't run campaigns.</span>
+    <span class="ml dim">We direct them.</span>
+    <span class="mbr"></span>
+    <span class="ml sm">Not volume-driven. Intentionally personal. Strategic by design.</span>
+  </div>
+</section>
+
+<!-- WHY OCTAVE -->
+<section class="sec why" id="why">
+  <div class="iw">
+    <span class="stag-lbl rv">Why Octave</span>
+    <h2 class="sh rv">Trusted strategic operator.<br><em>Exceptional taste.</em></h2>
+    <div class="why-g rv">
+      <div class="wc"><span class="wn">01</span><h3 class="wt">Strategic Negotiation</h3><p class="wb">A deep understanding of human behaviour and decision-making shapes every conversation. Whether it's a tense offer, a difficult vendor or a deal on the edge — approached with clarity, strategy and the kind of calm that moves things forward.</p></div>
+      <div class="wc"><span class="wn">02</span><h3 class="wt">Campaigns Built Differently</h3><p class="wb">Photography directed by Sarah. Cinematic video and aerial to editorial standards. No stock images. No templates. Every campaign is a creative project that happens to be selling property.</p></div>
+      <div class="wc"><span class="wn">03</span><h3 class="wt">Investor Intelligence Built In</h3><p class="wb">She owns investment properties. She manages Airbnbs. She understands yield, vacancy costs and the compounding cost of a mediocre manager. Advice from someone with skin in the game.</p></div>
+      <div class="wc"><span class="wn">04</span><h3 class="wt">Boutique by Design</h3><p class="wb">Thoughtfully positioned for people who expect more. A deliberately selective client list means every property receives genuine, undivided attention. No layers. No handballing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec process" id="process">
+  <div class="iw">
+    <span class="stag-lbl rv">How We Work</span>
+    <h2 class="sh rv">Considered execution.<br><em>Every time.</em></h2>
+    <div class="proc-g rv">
+      <div class="step"><span class="stepn">01</span><h3 class="stept">Strategy Session</h3><p class="stepb">A conversation, not a pitch. We begin by understanding your asset, your goals and your timeline — then build a strategy that reflects both.</p></div>
+      <div class="step"><span class="stepn">02</span><h3 class="stept">Campaign Direction</h3><p class="stepb">Sarah personally directs photography, video and creative. The brief is built around your specific property — never templated, never generic.</p></div>
+      <div class="step"><span class="stepn">03</span><h3 class="stept">Precision Execution</h3><p class="stepb">Every enquiry handled. Every negotiation guided by psychology and market intelligence. Your outcome is the only measure of success.</p></div>
+      <div class="step"><span class="stepn">04</span><h3 class="stept">Long-Term Relationship</h3><p class="stepb">The transaction ends. The relationship doesn't. Clients return for the next property, the next investment, the next decision that matters.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="cgl"></div>
+  <div class="con-in rv" style="max-width:640px;">
+    <span class="ceye">Get In Touch</span>
+    <h2 class="ch">Let's talk about<br><em>your asset.</em></h2>
+    <p class="csub">Thoughtfully positioned for people who expect more.<br>If you're ready for a more considered approach — let's start.</p>
+    <!-- ═══════════════════════════════════════════
+         NETLIFY FORM — submissions go straight to
+         your Netlify dashboard + email notification.
+         No setup needed beyond deploying to Netlify.
+    ═══════════════════════════════════════════ -->
+    <form name="octave-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+      style="width:100%;max-width:520px;margin:0 auto;text-align:left;">
+
+      <!-- Honeypot spam filter — hidden -->
+      <input type="hidden" name="form-name" value="octave-enquiry">
+      <p style="display:none;"><input name="bot-field"></p>
+
+      <!-- Name + Phone row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div>
+          <label style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:rgba(253,252,249,.35);display:block;margin-bottom:8px;">Name *</label>
+          <input type="text" name="name" required placeholder="Your name"
+            style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:14px 16px;color:var(--canvas);font-family:var(--sans);font-size:14px;outline:none;transition:border-color .2s;"
+            onfocus="this.style.borderColor='rgba(181,169,154,.5)'"
+            onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+        </div>
+        <div>
+          <label style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:rgba(253,252,249,.35);display:block;margin-bottom:8px;">Phone</label>
+          <input type="tel" name="phone" placeholder="Optional"
+            style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:14px 16px;color:var(--canvas);font-family:var(--sans);font-size:14px;outline:none;transition:border-color .2s;"
+            onfocus="this.style.borderColor='rgba(181,169,154,.5)'"
+            onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div style="margin-bottom:12px;">
+        <label style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:rgba(253,252,249,.35);display:block;margin-bottom:8px;">Email *</label>
+        <input type="email" name="email" required placeholder="your@email.com"
+          style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:14px 16px;color:var(--canvas);font-family:var(--sans);font-size:14px;outline:none;transition:border-color .2s;"
+          onfocus="this.style.borderColor='rgba(181,169,154,.5)'"
+          onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+      </div>
+
+      <!-- What can we help with -->
+      <div style="margin-bottom:12px;">
+        <label style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:rgba(253,252,249,.35);display:block;margin-bottom:8px;">I'm interested in *</label>
+        <select name="enquiry-type" required
+          style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:14px 16px;color:var(--canvas);font-family:var(--sans);font-size:14px;outline:none;transition:border-color .2s;appearance:none;cursor:pointer;"
+          onfocus="this.style.borderColor='rgba(181,169,154,.5)'"
+          onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+          <option value="" disabled selected style="background:var(--ink);">Select one</option>
+          <option value="Selling" style="background:var(--ink);">Selling a property</option>
+          <option value="Property Management" style="background:var(--ink);">Property management</option>
+          <option value="Buying" style="background:var(--ink);">Buying / Buyer's agent</option>
+          <option value="Investment Advisory" style="background:var(--ink);">Investment advisory</option>
+          <option value="Something else" style="background:var(--ink);">Something else</option>
+        </select>
+      </div>
+
+      <!-- Message -->
+      <div style="margin-bottom:24px;">
+        <label style="font-size:8.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:rgba(253,252,249,.35);display:block;margin-bottom:8px;">Message <span style="opacity:.5;">(optional)</span></label>
+        <textarea name="message" rows="4" placeholder="Tell us a little about your property or situation..."
+          style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:14px 16px;color:var(--canvas);font-family:var(--sans);font-size:14px;outline:none;resize:vertical;transition:border-color .2s;line-height:1.7;"
+          onfocus="this.style.borderColor='rgba(181,169,154,.5)'"
+          onblur="this.style.borderColor='rgba(255,255,255,.1)'"></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit"
+        style="width:100%;padding:18px;background:var(--taupe);border:none;color:var(--ink);font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.44em;text-transform:uppercase;cursor:pointer;transition:background .3s;"
+        onmouseover="this.style.background='var(--sand)'"
+        onmouseout="this.style.background='var(--taupe)'">
+        Send Enquiry &nbsp;→
+      </button>
+
+      <p style="font-size:11px;color:rgba(253,252,249,.2);text-align:center;margin-top:16px;line-height:1.7;">
+        We respond within 24 hours. Your details are kept private.
+      </p>
+    </form>
+
+    <!-- Divider -->
+    <div style="width:100%;max-width:520px;margin:32px auto;display:flex;align-items:center;gap:20px;">
+      <div style="flex:1;height:1px;background:rgba(255,255,255,.08);"></div>
+      <span style="font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(253,252,249,.18);">or</span>
+      <div style="flex:1;height:1px;background:rgba(255,255,255,.08);"></div>
+    </div>
+
+    <!-- Calendar booking -->
+    <div style="width:100%;max-width:520px;margin:0 auto;text-align:center;">
+      <a href="https://calendar.app.google/7oGgXUFfVKME8yTa8" target="_blank" rel="noopener"
+        style="display:block;width:100%;padding:18px 48px;background:transparent;border:1px solid rgba(181,169,154,.28);color:rgba(253,252,249,.6);font-size:10px;font-weight:500;letter-spacing:.44em;text-transform:uppercase;transition:all .3s;"
+        onmouseover="this.style.background='rgba(181,169,154,.1)';this.style.borderColor='rgba(181,169,154,.5)';this.style.color='var(--canvas)'"
+        onmouseout="this.style.background='transparent';this.style.borderColor='rgba(181,169,154,.28)';this.style.color='rgba(253,252,249,.6)'">
+        Book a Free 15-Min Consultation &nbsp;→
+      </a>
+      <p style="font-size:11px;color:rgba(253,252,249,.2);margin-top:12px;letter-spacing:.04em;">
+        Free · No obligation · Pick a time that suits you
+      </p>
+    </div>
+    <div class="cdets">
+      <div class="cd"><span>Phone</span><a href="tel:0420620515">0420 620 515</a></div>
+      <div class="cd"><span>Office</span><a href="tel:0731847993">(07) 3184 7993</a></div>
+      <div class="cd"><span>Email</span><a href="mailto:info@octaverealty.com.au">info@octaverealty.com.au</a></div>
+      <div class="cd"><span>Location</span><p>Fortitude Valley, Brisbane</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <span class="fl">Octave</span>
+      <p class="fd">Strategic inner-city property advisory for Brisbane's most considered investors. Apartments · lifestyle homes · investment property.</p>
+    </div>
+    <div>
+      <span class="fct">Contact</span>
+      <ul class="fcl">
+        <li><span>Phone</span><a href="tel:0420620515">0420 620 515</a></li>
+        <li><span>Office</span><a href="tel:0731847993">(07) 3184 7993</a></li>
+        <li><span>Email</span><a href="mailto:info@octaverealty.com.au">info@octaverealty.com.au</a></li>
+        <li><span>Location</span><p>148 Brunswick Street, Fortitude Valley QLD 4006<br><em style="font-size:10px;color:rgba(253,252,249,.18);font-style:italic;">By appointment only</em></p></li>
+      </ul>
+    </div>
+    <div>
+      <span class="fct">Navigate</span>
+      <ul class="fnl">
+        <li><a href="#services">Property Sales</a></li>
+        <li><a href="#services">Property Management</a></li>
+        <li><a href="#services">Investment Advisory</a></li>
+        <li><a href="#services">Buyer's Agent</a></li>
+        <li><a href="#services">In-House Legal</a></li>
+        <li><a href="#about">About Sarah</a></li>
+        <li><a href="#james">Meet James</a></li>
+        <li><a href="#contact">Enquire</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="fct">Connect</span>
+      <ul class="fnl">
+        <li><a href="https://instagram.com/octaverealty" target="_blank">Instagram</a></li>
+        <li><a href="https://linkedin.com/company/octave-realty-group" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/p/Octave-Realty-61577625303823/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="mailto:info@octaverealty.com.au">Send an Enquiry</a></li>
+        <li><a href="https://calendar.app.google/7oGgXUFfVKME8yTa8" target="_blank" rel="noopener">Book a Free 15-Min Call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <span class="fleg">© 2026 Octave Realty Group Pty Ltd &nbsp;|&nbsp; ABN 71 688 282 297 &nbsp;|&nbsp; Licence No. 4883969 &nbsp;|&nbsp; 148 Brunswick Street, Fortitude Valley QLD 4006 &nbsp;|&nbsp; All rights reserved. &nbsp;|&nbsp; <a href="privacy-policy.html" style="color:rgba(253,252,249,.3);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(181,169,154,.7)'" onmouseout="this.style.color='rgba(253,252,249,.3)'">Privacy Policy</a></span>
+    <span class="ftag">Psychology · Aesthetics · Investment &nbsp;·&nbsp; If you know, you know.</span>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.svc,.wc,.step,.ac,.skr').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>60));
+
+// Reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// Suburb map
+const tags=document.querySelectorAll('.stg');
+const dots=document.querySelectorAll('.sdot');
+function setA(s){
+  tags.forEach(t=>t.classList.toggle('act',t.dataset.s===s));
+  dots.forEach(d=>d.classList.toggle('act',d.dataset.s===s));
+}
+tags.forEach(t=>t.addEventListener('click',()=>setA(t.dataset.s)));
+dots.forEach(d=>d.addEventListener('click',()=>setA(d.dataset.s)));
+
+// Video loaded — no fallback needed
+</script>
+</body>
+</html>
